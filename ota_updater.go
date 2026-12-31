@@ -466,7 +466,8 @@ func (o *OTAService) upgradePass() (bool, error) {
 
 		isBeta := false
 		if o.force {
-			if o.includeBetas {
+			// Stepping-stone firmware has no beta counterpart.
+			if o.includeBetas && device.FirmwareNewestVersion.BetaVersion != "" {
 				isBeta = true
 			}
 		} else {

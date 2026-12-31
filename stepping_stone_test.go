@@ -274,6 +274,59 @@ func TestNeedsSteppingStoneMiniPMG3(t *testing.T) {
 	assert.Contains(t, fw.URL, "fwcdn.shelly.cloud")
 }
 
+func TestNeedsSteppingStone2x(t *testing.T) {
+	tests := []struct {
+		name     string
+		model    string
+		version  string
+		expected string
+	}{
+		{"dimmer_first_step", "DimmerG3", "1.7.4", "1.7.5"},
+		{"dimmer_second_step", "DimmerG3", "1.7.5", "2.0.3"},
+		{"dimmer_ready_for_latest", "DimmerG3", "2.0.3", ""},
+		{"dimmer_on_latest", "DimmerG3", "2.2.2", ""},
+		{"minipmg3_133_comes_first", "MiniPMG3", "1.1.99", "1.3.3"},
+		{"minipmg3_after_133", "MiniPMG3", "1.3.3", "2.1.1"},
+		{"minipmg3_step", "MiniPMG3", "1.7.4", "2.1.1"},
+		{"minipmg3_ready_for_latest", "MiniPMG3", "2.1.1", ""},
+		{"pro3em_step", "Pro3EM", "1.7.4", "2.1.1"},
+		{"pro3em_ready_for_latest", "Pro3EM", "2.1.1", ""},
+		{"pro3em_below_133_stays_manual", "Pro3EM", "1.0.0", ""},
+		{"unlisted_model", "Plus1", "1.7.4", ""},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			device := &Device{
+				Model:           tt.model,
+				FirmwareVersion: tt.version,
+				Generation:      3,
+				ID:              "test-" + tt.model,
+				IP:              net.ParseIP("192.168.1.100"),
+				Port:            80,
+			}
+
+			fw, needed := NeedsSteppingStone(device)
+			assert.Equal(t, tt.expected != "", needed)
+			assert.Equal(t, tt.expected, fw.Version)
+		})
+	}
+}
+
+func TestSteppingStones2xEntries(t *testing.T) {
+	for model, steps := range steppingStones2x {
+		t.Run(model, func(t *testing.T) {
+			previous := steppingStoneVersion
+			for _, fw := range steps {
+				assert.Equal(t, model, fw.Model)
+				assert.True(t, isVersionLessThan(previous, fw.Version), "steps must be in ascending order")
+				assert.Regexp(t, `^https://fwcdn\.shelly\.cloud/gen2(-ntest)?/`+model+`/[0-9a-f]{64}$`, fw.URL)
+				previous = fw.Version
+			}
+		})
+	}
+}
+
 func TestNeedsManualUpgrade(t *testing.T) {
 	tests := []struct {
 		name       string

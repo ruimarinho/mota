@@ -95,6 +95,48 @@ var steppingStone133 = map[string]RemoteFirmware{
 
 const steppingStoneVersion = "1.3.3"
 
+// steppingStones2x maps Gen2+ model names to the intermediate firmware, in
+// ascending order, that Shelly's update server offers a device before 2.2.0+.
+// 2.2.0 repartitions the flash of space-constrained devices, and the changelog
+// states that older firmware is "first offered an intermediate release (2.0.3
+// or 2.1.1, depending on the model)".
+//
+// The public endpoint (https://updates.shelly.cloud/update/{model}) only lists
+// the latest release, so these were read from the debug log of real devices
+// updating from 1.7.4. The last URL segment is the SHA-256 of the file.
+//
+// Models NOT listed here are upgraded straight to the latest release, because
+// their intermediate firmware is unknown. Contributions with verified hashes
+// are welcome.
+var steppingStones2x = map[string][]RemoteFirmware{
+	"DimmerG3": {
+		{
+			Model:   "DimmerG3",
+			Version: "1.7.5",
+			URL:     "https://fwcdn.shelly.cloud/gen2-ntest/DimmerG3/443ce5810dbb654783fbb0cfe2bc5683795806cd758d3b7e51056aaebffdb840",
+		},
+		{
+			Model:   "DimmerG3",
+			Version: "2.0.3",
+			URL:     "https://fwcdn.shelly.cloud/gen2-ntest/DimmerG3/223525dcabee9897d49319067293b7dc878134e294b1534acf1b61f5965e26f9",
+		},
+	},
+	"MiniPMG3": {
+		{
+			Model:   "MiniPMG3",
+			Version: "2.1.1",
+			URL:     "https://fwcdn.shelly.cloud/gen2-ntest/MiniPMG3/450eac6b7a003fcb0383bea8148a48d53c2bdcfdc53aabeaa09a82d172010cf2",
+		},
+	},
+	"Pro3EM": {
+		{
+			Model:   "Pro3EM",
+			Version: "2.1.1",
+			URL:     "https://fwcdn.shelly.cloud/gen2-ntest/Pro3EM/4080a02f42630c2be7b7c28933d79a246582bb64dda541e9e2761d668994a286",
+		},
+	},
+}
+
 // extractSemanticVersion extracts a clean semver (e.g. "1.14.0") from firmware
 // version strings in any format Shelly devices use:
 //   - Gen1:  "20230913-131259/v1.14.0-gcb84623" -> "1.14.0"
@@ -196,14 +238,23 @@ func shouldUpdateFirmware(currentVersion string, remoteFirmware RemoteFirmware, 
 }
 
 // NeedsSteppingStone checks if a Gen2+ device requires a stepping-stone
-// upgrade to 1.3.3 before it can be upgraded to 1.4.0+. Returns the
-// stepping-stone RemoteFirmware and true if needed, zero value and false otherwise.
+// upgrade: to 1.3.3 before 1.4.0+, or to the next intermediate release its
+// model needs before 2.2.0+. Returns the stepping-stone RemoteFirmware and
+// true if needed, zero value and false otherwise.
 func NeedsSteppingStone(device *Device) (RemoteFirmware, bool) {
 	if device.Generation < 2 {
 		return RemoteFirmware{}, false
 	}
 
-	if !isVersionLessThan(extractSemanticVersion(device.FirmwareVersion), steppingStoneVersion) {
+	version := extractSemanticVersion(device.FirmwareVersion)
+
+	if !isVersionLessThan(version, steppingStoneVersion) {
+		for _, fw := range steppingStones2x[device.Model] {
+			if isVersionLessThan(version, fw.Version) {
+				return fw, true
+			}
+		}
+
 		return RemoteFirmware{}, false
 	}
 
