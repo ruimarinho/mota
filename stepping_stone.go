@@ -103,7 +103,8 @@ const steppingStoneVersion = "1.3.3"
 //
 // The public endpoint (https://updates.shelly.cloud/update/{model}) only lists
 // the latest release, so these were read from the debug log of real devices
-// updating from 1.7.4. The last URL segment is the SHA-256 of the file.
+// updating from 1.7.4 (Mini1PMG4 from 2.0.0, PlugPMG3 from its factory build
+// 1.7.99). The last URL segment is the SHA-256 of the file.
 //
 // Models NOT listed here are upgraded straight to the latest release, because
 // their intermediate firmware is unknown. Contributions with verified hashes
@@ -121,11 +122,25 @@ var steppingStones2x = map[string][]RemoteFirmware{
 			URL:     "https://fwcdn.shelly.cloud/gen2-ntest/DimmerG3/223525dcabee9897d49319067293b7dc878134e294b1534acf1b61f5965e26f9",
 		},
 	},
+	"Mini1PMG4": {
+		{
+			Model:   "Mini1PMG4",
+			Version: "2.1.1",
+			URL:     "https://fwcdn.shelly.cloud/gen2-ntest/Mini1PMG4/1922d5d0d82d613a7c39557bd806c1a92918a8a74d2f55c12c832f1e055ca997",
+		},
+	},
 	"MiniPMG3": {
 		{
 			Model:   "MiniPMG3",
 			Version: "2.1.1",
 			URL:     "https://fwcdn.shelly.cloud/gen2-ntest/MiniPMG3/450eac6b7a003fcb0383bea8148a48d53c2bdcfdc53aabeaa09a82d172010cf2",
+		},
+	},
+	"PlugPMG3": {
+		{
+			Model:   "PlugPMG3",
+			Version: "2.1.1",
+			URL:     "https://fwcdn.shelly.cloud/gen2-ntest/PlugPMG3/dd25372b95bbd49047e6160ab7f9a0a553aad79ab0a44c746bdb071b413fed0b",
 		},
 	},
 	"Pro3EM": {

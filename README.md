@@ -171,7 +171,9 @@ Some models also need one or more intermediate versions before 2.2.0+, which reo
 | Model | Intermediate versions |
 |---|---|
 | `DimmerG3` | 1.7.5, 2.0.3 |
+| `Mini1PMG4` | 2.1.1 |
 | `MiniPMG3` | 2.1.1 |
+| `PlugPMG3` | 2.1.1 |
 | `Pro3EM` | 2.1.1 |
 
 Other models are upgraded straight to the latest firmware.
