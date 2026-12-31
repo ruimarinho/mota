@@ -292,6 +292,10 @@ func TestNeedsSteppingStone2x(t *testing.T) {
 		{"pro3em_step", "Pro3EM", "1.7.4", "2.1.1"},
 		{"pro3em_ready_for_latest", "Pro3EM", "2.1.1", ""},
 		{"pro3em_below_133_stays_manual", "Pro3EM", "1.0.0", ""},
+		{"mini1pmg4_step", "Mini1PMG4", "2.0.0", "2.1.1"},
+		{"mini1pmg4_ready_for_latest", "Mini1PMG4", "2.1.1", ""},
+		{"plugpmg3_factory_build", "PlugPMG3", "1.7.99-plugpmg3prod1", "2.1.1"},
+		{"plugpmg3_ready_for_latest", "PlugPMG3", "2.1.1", ""},
 		{"unlisted_model", "Plus1", "1.7.4", ""},
 	}
 
