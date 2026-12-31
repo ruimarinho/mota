@@ -14,7 +14,7 @@ Discovery uses mDNS/zeroconf combined with HTTP subnet scanning, making it relia
 - Supports all Shelly generations (Gen1, Gen2 Plus/Pro, Gen3, Gen4) including Zigbee variants
 - mDNS discovery supplemented by HTTP subnet scanning for reliable detection
 - Scan additional subnets with `--subnet` for multi-VLAN setups
-- Stepping-stone upgrades for Gen2+ devices that require firmware 1.3.3 before upgrading to 1.4.0+
+- Stepping-stone upgrades for Gen2+ devices that require intermediate firmware before upgrading to 1.4.0+ or 2.2.0+
 - Filter by model or exclude devices by glob pattern
 - JSON output for scripting (`--json`)
 - `.netrc` authentication support
@@ -165,6 +165,16 @@ mota list --json
 ### Stepping-stone upgrades
 
 Gen2+ devices running firmware below 1.3.3 cannot jump directly to 1.4.0+. `mota` automatically detects this and upgrades to the mandatory 1.3.3 intermediate version first, then continues to the latest firmware on a second pass.
+
+Some models also need one or more intermediate versions before 2.2.0+, which reorganises the flash memory. `mota` currently knows these:
+
+| Model | Intermediate versions |
+|---|---|
+| `DimmerG3` | 1.7.5, 2.0.3 |
+| `MiniPMG3` | 2.1.1 |
+| `Pro3EM` | 2.1.1 |
+
+Other models are upgraded straight to the latest firmware.
 
 ## License
 
