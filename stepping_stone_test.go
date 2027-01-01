@@ -296,6 +296,18 @@ func TestNeedsSteppingStone2x(t *testing.T) {
 		{"mini1pmg4_ready_for_latest", "Mini1PMG4", "2.1.1", ""},
 		{"plugpmg3_factory_build", "PlugPMG3", "1.7.99-plugpmg3prod1", "2.1.1"},
 		{"plugpmg3_ready_for_latest", "PlugPMG3", "2.1.1", ""},
+		{"mini1pmg3_133_comes_first", "Mini1PMG3", "1.1.0", "1.3.3"},
+		{"mini1pmg3_step", "Mini1PMG3", "1.7.5", "2.1.1"},
+		{"mini1pmg3_ready_for_latest", "Mini1PMG3", "2.1.1", ""},
+		{"mini1pmg4zb_step", "Mini1PMG4ZB", "1.7.5", "2.1.1"},
+		{"mini1pmg4zb_ready_for_latest", "Mini1PMG4ZB", "2.1.1", ""},
+		{"plugsg3_step", "PlugSG3", "1.7.5", "2.1.1"},
+		{"plugsg3_ready_for_latest", "PlugSG3", "2.1.1", ""},
+		{"s1g3_step", "S1G3", "1.7.5", "2.0.3"},
+		{"s1g3_ready_for_latest", "S1G3", "2.0.3", ""},
+		{"s2pmg4zb_step", "S2PMG4ZB", "1.7.5", "2.1.1"},
+		{"s2pmg4zb_from_2_0_1", "S2PMG4ZB", "2.0.1", "2.1.1"},
+		{"s2pmg4zb_ready_for_latest", "S2PMG4ZB", "2.1.1", ""},
 		{"unlisted_model", "Plus1", "1.7.4", ""},
 	}
 
