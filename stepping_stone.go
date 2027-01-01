@@ -103,8 +103,12 @@ const steppingStoneVersion = "1.3.3"
 //
 // The public endpoint (https://updates.shelly.cloud/update/{model}) only lists
 // the latest release, so these were read from the debug log of real devices
-// updating from 1.7.4 (Mini1PMG4 from 2.0.0, PlugPMG3 from its factory build
-// 1.7.99). The last URL segment is the SHA-256 of the file.
+// updating from 1.7.3 to 1.7.5 (Mini1PMG4 from 2.0.0, PlugPMG3 from its
+// factory build 1.7.99). The last URL segment is the SHA-256 of the file.
+//
+// Keys are the names the devices report, so the Shelly 1 Gen3 is listed as
+// S1G3 and not as 1G3. S2PMG3 is also offered 2.1.1 first, but its URL has not
+// been captured yet.
 //
 // Models NOT listed here are upgraded straight to the latest release, because
 // their intermediate firmware is unknown. Contributions with verified hashes
@@ -122,11 +126,25 @@ var steppingStones2x = map[string][]RemoteFirmware{
 			URL:     "https://fwcdn.shelly.cloud/gen2-ntest/DimmerG3/223525dcabee9897d49319067293b7dc878134e294b1534acf1b61f5965e26f9",
 		},
 	},
+	"Mini1PMG3": {
+		{
+			Model:   "Mini1PMG3",
+			Version: "2.1.1",
+			URL:     "https://fwcdn.shelly.cloud/gen2-ntest/Mini1PMG3/66dbacb0b18fe2aff28210f620ad889d209ce5e28c94f9ca0bb72c215c4cfb88",
+		},
+	},
 	"Mini1PMG4": {
 		{
 			Model:   "Mini1PMG4",
 			Version: "2.1.1",
 			URL:     "https://fwcdn.shelly.cloud/gen2-ntest/Mini1PMG4/1922d5d0d82d613a7c39557bd806c1a92918a8a74d2f55c12c832f1e055ca997",
+		},
+	},
+	"Mini1PMG4ZB": {
+		{
+			Model:   "Mini1PMG4ZB",
+			Version: "2.1.1",
+			URL:     "https://fwcdn.shelly.cloud/gen2-ntest/Mini1PMG4ZB/d07291839ad49231cd8e56d34601d54bd5ed94e1160f8dfd3e19a9c765cf64d8",
 		},
 	},
 	"MiniPMG3": {
@@ -143,11 +161,32 @@ var steppingStones2x = map[string][]RemoteFirmware{
 			URL:     "https://fwcdn.shelly.cloud/gen2-ntest/PlugPMG3/dd25372b95bbd49047e6160ab7f9a0a553aad79ab0a44c746bdb071b413fed0b",
 		},
 	},
+	"PlugSG3": {
+		{
+			Model:   "PlugSG3",
+			Version: "2.1.1",
+			URL:     "https://fwcdn.shelly.cloud/gen2-ntest/PlugSG3/feaefc868bcd3a2e25300dd76483d644c995bc0c80324c366f0db8e0fb926505",
+		},
+	},
 	"Pro3EM": {
 		{
 			Model:   "Pro3EM",
 			Version: "2.1.1",
 			URL:     "https://fwcdn.shelly.cloud/gen2-ntest/Pro3EM/4080a02f42630c2be7b7c28933d79a246582bb64dda541e9e2761d668994a286",
+		},
+	},
+	"S1G3": {
+		{
+			Model:   "S1G3",
+			Version: "2.0.3",
+			URL:     "https://fwcdn.shelly.cloud/gen2-ntest/S1G3/628c0e593e01d3074d7f7ffcd9ef1830ddd286b47bca9a2ece2cb419e1653ece",
+		},
+	},
+	"S2PMG4ZB": {
+		{
+			Model:   "S2PMG4ZB",
+			Version: "2.1.1",
+			URL:     "https://fwcdn.shelly.cloud/gen2-ntest/S2PMG4ZB/ef4c5265bdbbb86e406a164e7c75d8fd8138b9787dacc833739606666a87fa79",
 		},
 	},
 }
